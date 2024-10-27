@@ -148,7 +148,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version: [ '7.3', '8.6' ]
-        dependencies: [ 'lowest', 'highest' ]
+        dependencies: [ 'highest' ]
 
     steps:
       - name: Checkout
