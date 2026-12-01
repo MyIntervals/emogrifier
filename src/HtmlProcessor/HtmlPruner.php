@@ -129,9 +129,16 @@ final class HtmlPruner extends AbstractHtmlProcessor
         $preg = new Preg();
         foreach ($cssInliner->getMatchingUninlinableSelectors() as $selector) {
             $matches = null;
-            $preg->matchAll('/\\.(-?+[_a-zA-Z][\\w\\-]*+)/', $selector, $matches);
+            // Class names may contain escaped characters, such as the `:` in `.sm\:w-full`
+            $preg->matchAll(
+                '/\\.(-?+(?:[_a-zA-Z]|\\\\[^\\da-fA-F\\s])(?:[\\w\\-]|\\\\[^\\da-fA-F\\s])*+)/',
+                $selector,
+                $matches,
+            );
             \assert(isset($matches[1]));
-            $classesToKeepAsKeys += \array_fill_keys($matches[1], true);
+            foreach ($matches[1] as $escapedClassName) {
+                $classesToKeepAsKeys[$preg->replace('/\\\\(.)/', '$1', $escapedClassName)] = true;
+            }
         }
 
         $this->removeRedundantClasses(\array_keys($classesToKeepAsKeys));

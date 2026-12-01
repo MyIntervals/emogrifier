@@ -18,6 +18,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Keep classes with escaped characters in their names, such as `sm:w-full`, in
+  `HtmlPruner::removeRedundantClassesAfterCssInlined()` (#0000)
 - Scope parsed declaration-block caches to the processor handling each document
   to avoid retaining CSS from completed processing calls (#1678)
 
