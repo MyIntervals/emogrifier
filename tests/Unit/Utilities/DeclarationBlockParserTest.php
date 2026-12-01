@@ -250,6 +250,26 @@ final class DeclarationBlockParserTest extends TestCase
                 'string' => 'text: url("data:text/plain;charset=UTF-8;base64,SGVsbG8gdW5pdmVyc2U=");',
                 'array' => ['text' => 'url("data:text/plain;charset=UTF-8;base64,SGVsbG8gdW5pdmVyc2U=")'],
             ],
+            'declaration using quoted data URL with other parameter, followed by another declaration' => [
+                'string' => 'background-image: url(\'data:image/svg+xml;utf8,<svg/>\'); color: green;',
+                'array' => ['background-image' => 'url(\'data:image/svg+xml;utf8,<svg/>\')', 'color' => 'green'],
+            ],
+            'declaration using unquoted data URL with other parameter, followed by another declaration' => [
+                'string' => 'background-image: url(data:image/svg+xml;utf8,%3Csvg/%3E); color: green;',
+                'array' => ['background-image' => 'url(data:image/svg+xml;utf8,%3Csvg/%3E)', 'color' => 'green'],
+            ],
+            'declaration with text value containing semicolon (single quotes), followed by another declaration' => [
+                'string' => 'content: \'a;b\'; color: green;',
+                'array' => ['content' => '\'a;b\'', 'color' => 'green'],
+            ],
+            'declaration with text value containing semicolon (double quotes), followed by another declaration' => [
+                'string' => 'font-family: "a;b", serif; color: green;',
+                'array' => ['font-family' => '"a;b", serif', 'color' => 'green'],
+            ],
+            'declaration with text value containing escaped quote and semicolon, followed by another declaration' => [
+                'string' => 'content: "a\\";b"; color: green;',
+                'array' => ['content' => '"a\\";b"', 'color' => 'green'],
+            ],
         ];
     }
 

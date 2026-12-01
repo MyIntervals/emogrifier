@@ -84,7 +84,22 @@ final class DeclarationBlockParser
 
         $preg = new Preg();
 
-        $declarations = $preg->split('/;(?!base64|charset)/', $trimmedDeclarationBlock);
+        $declarations = $preg->split(
+            '/
+                # skip strings and sequences in parentheses (such as `url()` with a data URL), which may contain `;`
+                (?:
+                    "(?:[^"\\\\]|\\\\.)*+"
+                    |
+                    \'(?:[^\'\\\\]|\\\\.)*+\'
+                    |
+                    (\\((?:[^()"\']++|"(?:[^"\\\\]|\\\\.)*+"|\'(?:[^\'\\\\]|\\\\.)*+\'|(?1))*+\\))
+                )
+                (*SKIP)(*FAIL)
+                |
+                ;
+            /xs',
+            $trimmedDeclarationBlock,
+        );
         $properties = [];
         foreach ($declarations as $declaration) {
             $matches = [];
