@@ -18,6 +18,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Pass variables defined using other variables on to descendants with the other
+  variables replaced (#0000)
 - Scope parsed declaration-block caches to the processor handling each document
   to avoid retaining CSS from completed processing calls (#1678)
 
