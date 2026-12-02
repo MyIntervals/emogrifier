@@ -52,6 +52,9 @@ final class CssVariableEvaluator extends AbstractHtmlProcessor
                     $newDeclarations = $this->replaceVariablesInDeclarations($declarations);
                     if ($newDeclarations !== null) {
                         $currentElement->setAttribute('style', $this->getDeclarationsAsString($newDeclarations));
+                        // Descendants inherit the variable definitions with the variables they use replaced
+                        $variableDefinitions = $this->getVariableDefinitionsFromDeclarations($newDeclarations)
+                            + $currentAncestorDefinitions;
                     }
                 } else {
                     $variableDefinitions = $currentAncestorDefinitions;
