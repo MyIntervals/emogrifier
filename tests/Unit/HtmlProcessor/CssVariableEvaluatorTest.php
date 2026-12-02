@@ -115,6 +115,30 @@ final class CssVariableEvaluatorTest extends TestCase
                 ',
                 'expect' => '<code style="color: green;">',
             ],
+            'variable defined using another variable in root, used in descendant' => [
+                'css' => '
+                    :root {
+                        --green: green;
+                        --text-color: var(--green);
+                    }
+                    p {
+                        color: var(--text-color);
+                    }
+                ',
+                'expect' => '<p style="color: green;">',
+            ],
+            'variable defined using another variable in parent, used in child' => [
+                'css' => '
+                    p {
+                        --green: green;
+                        --text-color: var(--green);
+                    }
+                    code {
+                        color: var(--text-color);
+                    }
+                ',
+                'expect' => '<code style="color: green;">',
+            ],
             'variable defined and used in same element' => [
                 'css' => '
                     p {
