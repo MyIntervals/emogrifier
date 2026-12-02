@@ -129,9 +129,9 @@ final class HtmlPruner extends AbstractHtmlProcessor
         $preg = new Preg();
         foreach ($cssInliner->getMatchingUninlinableSelectors() as $selector) {
             $matches = null;
-            // Class names may contain escaped characters, such as the `:` in `.sm\:w-full`
+            // Class names may contain escaped ASCII punctuation, such as the `:` in `.sm\:w-full`
             $preg->matchAll(
-                '/\\.(-?+(?:[_a-zA-Z]|\\\\[^\\da-fA-F\\s])(?:[\\w\\-]|\\\\[^\\da-fA-F\\s])*+)/',
+                '/\\.(-?+(?:[_a-zA-Z]|\\\\[!-\\/:-@\\[-`{-~])(?:[\\w\\-]|\\\\[!-\\/:-@\\[-`{-~])*+)/',
                 $selector,
                 $matches,
             );
