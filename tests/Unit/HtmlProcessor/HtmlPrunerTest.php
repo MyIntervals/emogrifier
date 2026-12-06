@@ -554,6 +554,21 @@ final class HtmlPrunerTest extends TestCase
                 'CSS' => '.foo-2_A:hover { color: green; }',
                 'classes to be kept' => ['foo-2_A'],
             ],
+            'class with escaped colon in name' => [
+                'HTML' => '<p class="sm:foo">hello</p>',
+                'CSS' => '@media (max-width: 640px) { .sm\\:foo { color: green; } }',
+                'classes to be kept' => ['sm:foo'],
+            ],
+            'class with escaped slash in name' => [
+                'HTML' => '<p class="w-1/2">hello</p>',
+                'CSS' => '@media (max-width: 640px) { .w-1\\/2 { width: 50%; } }',
+                'classes to be kept' => ['w-1/2'],
+            ],
+            'class with escaped first character in name' => [
+                'HTML' => '<p class="[color:green]">hello</p>',
+                'CSS' => '.\\[color\\:green\\]:hover { color: green; }',
+                'classes to be kept' => ['[color:green]'],
+            ],
         ];
     }
 

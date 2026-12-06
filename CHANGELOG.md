@@ -20,6 +20,10 @@ Please also have a look at our
 
 - Do not split declarations at semicolons in strings or parentheses, such as in
   data URLs (#1693)
+- Keep classes with escaped characters in their names, such as `sm:w-full`, in
+  `HtmlPruner::removeRedundantClassesAfterCssInlined()` (#1692)
+- Pass variables defined using other variables on to descendants with the other
+  variables replaced (#1691)
 - Scope parsed declaration-block caches to the processor handling each document
   to avoid retaining CSS from completed processing calls (#1678)
 

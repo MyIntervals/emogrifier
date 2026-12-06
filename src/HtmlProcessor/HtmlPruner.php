@@ -129,9 +129,29 @@ final class HtmlPruner extends AbstractHtmlProcessor
         $preg = new Preg();
         foreach ($cssInliner->getMatchingUninlinableSelectors() as $selector) {
             $matches = null;
-            $preg->matchAll('/\\.(-?+[_a-zA-Z][\\w\\-]*+)/', $selector, $matches);
+            $preg->matchAll(
+                '/
+                    # the `.` of a class selector
+                    \\.
+                    # the class name (still escaped), captured;
+                    # `[!-\\/:-@\\[-`{-~]` are the ranges of ASCII punctuation
+                    (
+                        # an optional leading `-`
+                        -?+
+                        # first character: a letter, `_`, or escaped ASCII punctuation, such as `\\[`
+                        (?:[_a-zA-Z]|\\\\[!-\\/:-@\\[-`{-~])
+                        # other characters: letters, digits, `_`, `-`, or escaped ASCII punctuation, such as `\\:`
+                        (?:[\\w\\-]|\\\\[!-\\/:-@\\[-`{-~])*+
+                    )
+                /x',
+                $selector,
+                $matches,
+            );
             \assert(isset($matches[1]));
-            $classesToKeepAsKeys += \array_fill_keys($matches[1], true);
+            // Remove the backslashes, so that `sm\:w-full` matches the `sm:w-full` in the `class` attribute
+            foreach ($matches[1] as $escapedClassName) {
+                $classesToKeepAsKeys[$preg->replace('/\\\\(.)/', '$1', $escapedClassName)] = true;
+            }
         }
 
         $this->removeRedundantClasses(\array_keys($classesToKeepAsKeys));
