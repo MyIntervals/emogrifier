@@ -88,14 +88,35 @@ final class DeclarationBlockParser
             '/
                 # skip strings and sequences in parentheses (such as `url()` with a data URL), which may contain `;`
                 (?:
+                    # a double-quoted string: any characters except `"` and `\\`, or a backslash escape
                     "(?:[^"\\\\]|\\\\.)*+"
                     |
+                    # a single-quoted string, in the same way
                     \'(?:[^\'\\\\]|\\\\.)*+\'
                     |
-                    (\\((?:[^()"\']++|"(?:[^"\\\\]|\\\\.)*+"|\'(?:[^\'\\\\]|\\\\.)*+\'|(?1))*+\\))
+                    # a sequence in parentheses, captured as group 1 so that it can contain nested parentheses
+                    (
+                        \\(
+                        (?:
+                            # characters other than parentheses and quotes
+                            [^()"\']++
+                            |
+                            # a double-quoted or single-quoted string, as above
+                            "(?:[^"\\\\]|\\\\.)*+"
+                            |
+                            \'(?:[^\'\\\\]|\\\\.)*+\'
+                            |
+                            # nested parentheses: `(?1)` matches group 1 again
+                            (?1)
+                        )*+
+                        \\)
+                    )
                 )
+                # `(*SKIP)(*FAIL)` makes the match fail at this point, and the search continue after the skipped part,
+                # so a `;` within it is not used for splitting
                 (*SKIP)(*FAIL)
                 |
+                # a `;` outside of strings and parentheses, which separates the declarations
                 ;
             /xs',
             $trimmedDeclarationBlock,
