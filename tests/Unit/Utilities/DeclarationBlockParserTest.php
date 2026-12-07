@@ -250,6 +250,54 @@ final class DeclarationBlockParserTest extends TestCase
                 'string' => 'text: url("data:text/plain;charset=UTF-8;base64,SGVsbG8gdW5pdmVyc2U=");',
                 'array' => ['text' => 'url("data:text/plain;charset=UTF-8;base64,SGVsbG8gdW5pdmVyc2U=")'],
             ],
+            'declaration using quoted data URL with other parameter, followed by another declaration' => [
+                'string' => 'background-image: url(\'data:image/svg+xml;utf8,<svg/>\'); color: green;',
+                'array' => ['background-image' => 'url(\'data:image/svg+xml;utf8,<svg/>\')', 'color' => 'green'],
+            ],
+            'declaration using double-quoted data URL with other parameter, followed by another declaration' => [
+                'string' => 'background-image: url("data:image/svg+xml;utf8,<svg/>"); color: green;',
+                'array' => ['background-image' => 'url("data:image/svg+xml;utf8,<svg/>")', 'color' => 'green'],
+            ],
+            'declaration using unquoted data URL with other parameter, followed by another declaration' => [
+                'string' => 'background-image: url(data:image/svg+xml;utf8,%3Csvg/%3E); color: green;',
+                'array' => ['background-image' => 'url(data:image/svg+xml;utf8,%3Csvg/%3E)', 'color' => 'green'],
+            ],
+            'declaration using data URL in one level of nested parentheses, followed by another declaration' => [
+                'string' => 'background-image: image-set(url(data:image/png;base64,iVBORw0KGgo=) 1x); color: green;',
+                'array' => [
+                    'background-image' => 'image-set(url(data:image/png;base64,iVBORw0KGgo=) 1x)',
+                    'color' => 'green',
+                ],
+            ],
+            'declaration using data URL in two levels of nested parentheses, followed by another declaration' => [
+                'string' => 'background-image: cross-fade(image-set(url(data:image/png;base64,iVBORw0KGgo=) 1x), '
+                    . 'url(b.png)); color: green;',
+                'array' => [
+                    'background-image' => 'cross-fade(image-set(url(data:image/png;base64,iVBORw0KGgo=) 1x), '
+                        . 'url(b.png))',
+                    'color' => 'green',
+                ],
+            ],
+            'custom property with semicolon after 1 level of nested parentheses, followed by another declaration' => [
+                'string' => '--a: x(y(1);2); color: green;',
+                'array' => ['--a' => 'x(y(1);2)', 'color' => 'green'],
+            ],
+            'custom property with semicolon after 2 levels of nested parentheses, followed by another declaration' => [
+                'string' => '--a: x(y(z(1);2);3); color: green;',
+                'array' => ['--a' => 'x(y(z(1);2);3)', 'color' => 'green'],
+            ],
+            'declaration with text value containing semicolon (single quotes), followed by another declaration' => [
+                'string' => 'content: \'a;b\'; color: green;',
+                'array' => ['content' => '\'a;b\'', 'color' => 'green'],
+            ],
+            'declaration with text value containing semicolon (double quotes), followed by another declaration' => [
+                'string' => 'font-family: "a;b", serif; color: green;',
+                'array' => ['font-family' => '"a;b", serif', 'color' => 'green'],
+            ],
+            'declaration with text value containing escaped quote and semicolon, followed by another declaration' => [
+                'string' => 'content: "a\\";b"; color: green;',
+                'array' => ['content' => '"a\\";b"', 'color' => 'green'],
+            ],
         ];
     }
 

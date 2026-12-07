@@ -84,7 +84,43 @@ final class DeclarationBlockParser
 
         $preg = new Preg();
 
-        $declarations = $preg->split('/;(?!base64|charset)/', $trimmedDeclarationBlock);
+        $declarations = $preg->split(
+            '/
+                # skip strings and sequences in parentheses (such as `url()` with a data URL), which may contain `;`
+                (?:
+                    # a double-quoted string: any characters except `"` and `\\`, or a backslash escape
+                    "(?:[^"\\\\]|\\\\.)*+"
+                    |
+                    # a single-quoted string, in the same way
+                    \'(?:[^\'\\\\]|\\\\.)*+\'
+                    |
+                    # a sequence in parentheses, captured as group 1 so that it can contain nested parentheses
+                    (
+                        \\(
+                        (?:
+                            # characters other than parentheses and quotes
+                            [^()"\']++
+                            |
+                            # a double-quoted or single-quoted string, as above
+                            "(?:[^"\\\\]|\\\\.)*+"
+                            |
+                            \'(?:[^\'\\\\]|\\\\.)*+\'
+                            |
+                            # nested parentheses: `(?1)` matches group 1 again
+                            (?1)
+                        )*+
+                        \\)
+                    )
+                )
+                # `(*SKIP)(*FAIL)` causes the above match to be consumed and discarded, so that the alternation will
+                # continue looking for a `;` not within a string or parentheses, to be used for splitting.
+                (*SKIP)(*FAIL)
+                |
+                # a `;` outside of strings and parentheses, which separates the declarations
+                ;
+            /xs',
+            $trimmedDeclarationBlock,
+        );
         $properties = [];
         foreach ($declarations as $declaration) {
             $matches = [];
