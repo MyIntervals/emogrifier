@@ -2859,6 +2859,76 @@ final class CssInlinerTest extends TestCase
 
     /**
      * @test
+     */
+    public function keepImportantAnnotationsProvidesFluentInterface(): void
+    {
+        $subject = CssInliner::fromHtml('<html></html>');
+
+        $result = $subject->keepImportantAnnotations();
+
+        self::assertSame($subject, $result);
+    }
+
+    /**
+     * @test
+     */
+    public function inlineCssWithImportantAnnotationsKeptKeepsImportantInStyleAttribute(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml('margin: 1px !important;');
+        $subject->keepImportantAnnotations();
+
+        $subject->inlineCss();
+
+        self::assertStringContainsString('<p style="margin: 1px !important;">', $subject->renderBodyContent());
+    }
+
+    /**
+     * @test
+     */
+    public function inlineCssWithImportantAnnotationsKeptKeepsImportantInInlinedStyleAttribute(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml();
+        $subject->keepImportantAnnotations();
+
+        $subject->inlineCss('p { margin: 1px !important; padding: 1px; }');
+
+        self::assertStringContainsString(
+            '<p style="margin: 1px !important; padding: 1px;">',
+            $subject->renderBodyContent(),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function inlineCssWithImportantAnnotationsKeptKeepsOrderOfDeclarations(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml();
+        $subject->keepImportantAnnotations();
+
+        $subject->inlineCss('p { font: 12px serif !important; font-size: 13px; }');
+
+        self::assertStringContainsString(
+            '<p style="font: 12px serif !important; font-size: 13px;">',
+            $subject->renderBodyContent(),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function inlineCssWithImportantAnnotationsKeptLetsImportantInExternalCssOverwriteInlineCss(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml('margin: 2px;');
+        $subject->keepImportantAnnotations();
+
+        $subject->inlineCss('p { margin: 1px !important; }');
+
+        self::assertStringContainsString('<p style="margin: 1px !important;">', $subject->renderBodyContent());
+    }
+
+    /**
+     * @test
      *
      * @param non-empty-string $importantMarker
      *
