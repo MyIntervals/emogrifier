@@ -112,8 +112,8 @@ final class DeclarationBlockParser
                         \\)
                     )
                 )
-                # `(*SKIP)(*FAIL)` makes the match fail at this point, and the search continue after the skipped part,
-                # so a `;` within it is not used for splitting
+                # `(*SKIP)(*FAIL)` causes the above match to be consumed and discarded, so that the alternation will
+                # continue looking for a `;` not within a string or parentheses, to be used for splitting.
                 (*SKIP)(*FAIL)
                 |
                 # a `;` outside of strings and parentheses, which separates the declarations
