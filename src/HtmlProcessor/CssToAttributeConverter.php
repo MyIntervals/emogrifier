@@ -96,9 +96,10 @@ final class CssToAttributeConverter extends AbstractHtmlProcessor
      */
     private function mapCssToHtmlAttributes(array $styles, \DOMElement $node): void
     {
+        $preg = new Preg();
         foreach ($styles as $property => $value) {
-            // Strip !important indicator
-            $value = \trim(\str_replace('!important', '', $value));
+            // Strip !important indicator, which is case-insensitive and may contain whitespace after the `!`
+            $value = \trim($preg->replace('/\\s*+!\\s*+important$/i', '', $value));
             $this->mapCssToHtmlAttribute($property, $value, $node);
         }
     }
