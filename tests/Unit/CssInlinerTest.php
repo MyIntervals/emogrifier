@@ -2917,6 +2917,32 @@ final class CssInlinerTest extends TestCase
     /**
      * @test
      */
+    public function inlineCssWithImportantAnnotationsKeptThenNotKeptRemovesImportantFromStyleAttribute(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml('margin: 1px !important;');
+        $subject->keepImportantAnnotations()->keepImportantAnnotations(false);
+
+        $subject->inlineCss();
+
+        self::assertStringContainsString('<p style="margin: 1px;">', $subject->renderBodyContent());
+    }
+
+    /**
+     * @test
+     */
+    public function inlineCssWithImportantAnnotationsKeptThenNotKeptRemovesImportantFromInlinedStyleAttribute(): void
+    {
+        $subject = $this->buildSubjectWithBoilerplateHtml();
+        $subject->keepImportantAnnotations()->keepImportantAnnotations(false);
+
+        $subject->inlineCss('p { margin: 1px !important; padding: 1px; }');
+
+        self::assertStringContainsString('<p style="padding: 1px; margin: 1px;">', $subject->renderBodyContent());
+    }
+
+    /**
+     * @test
+     */
     public function inlineCssWithImportantAnnotationsKeptLetsImportantInExternalCssOverwriteInlineCss(): void
     {
         $subject = $this->buildSubjectWithBoilerplateHtml('margin: 2px;');

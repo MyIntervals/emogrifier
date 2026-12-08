@@ -112,11 +112,11 @@ final class CssInliner extends AbstractHtmlProcessor
     private $isStyleBlocksParsingEnabled = true;
 
     /**
-     * Determines whether the `!important` annotations should be removed from the inline styles after inlining.
+     * Determines whether the `!important` annotations should be kept in the inline styles after inlining.
      *
      * @var bool
      */
-    private $isImportantAnnotationRemovalEnabled = true;
+    private $shouldKeepImportantAnnotations = false;
 
     /**
      * For calculating selector precedence order.
@@ -208,7 +208,7 @@ final class CssInliner extends AbstractHtmlProcessor
             $this->fillStyleAttributesWithMergedStyles();
         }
 
-        if ($this->isImportantAnnotationRemovalEnabled) {
+        if (!$this->shouldKeepImportantAnnotations) {
             $this->removeImportantAnnotationFromAllInlineStyles();
         }
 
@@ -241,13 +241,13 @@ final class CssInliner extends AbstractHtmlProcessor
     }
 
     /**
-     * Keeps the `!important` annotations in the inline styles instead of removing them after inlining.
+     * Sets whether `!important` annotations in the inline styles are kept instead of being removed after inlining.
      *
      * @return $this
      */
-    public function keepImportantAnnotations(): self
+    public function keepImportantAnnotations(bool $keep = true): self
     {
-        $this->isImportantAnnotationRemovalEnabled = false;
+        $this->shouldKeepImportantAnnotations = $keep;
 
         return $this;
     }
