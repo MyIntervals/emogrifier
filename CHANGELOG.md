@@ -19,7 +19,7 @@ Please also have a look at our
 ### Fixed
 
 - Strip `!important` in any letter case and with whitespace after the `!` in
-  `CssToAttributeConverter` (#)
+  `CssToAttributeConverter` (#1697)
 - Do not split declarations at semicolons in strings or parentheses, such as in
   data URLs (#1693)
 - Keep classes with escaped characters in their names, such as `sm:w-full`, in
