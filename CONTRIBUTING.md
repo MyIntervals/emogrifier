@@ -26,13 +26,21 @@ This is the workflow for contributing changes to this project::
    [coding style](#coding-style) as the rest of the project.
 1. Add a changelog entry, newest on top.
 1. [Commit](#git-commits) and push your changes.
-1. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
+1. [Create a pull request](https://docs.github.com/en/pull-requests/reference/pull-requests)
    for your changes.
 1. Check that the CI build is green. (If it is not, fix the problems listed.)
    Please note that for first-time contributors, you will need to wait for a
    maintainer to allow your CI build to run.
 1. Wait for a review by the maintainers.
-1. Polish your changes as needed until they are ready to be merged.
+1. Polish your changes as needed in additional commits until they are ready to
+   be merged.
+
+## Licensing
+
+This project is licensed under the [MIT License](LICENSE). When you contribute
+code to this project, you agree to license your contribution under the same
+terms, and you are responsible for ensuring that your contribution does not
+violate any third-party licenses.
 
 ## About code reviews
 
@@ -117,80 +125,31 @@ blank line and a more in depth description of 79 characters per line.
 Please use grammatically correct, complete sentences in the commit messages.
 
 Also, please prefix the subject line of the commit message with either
-`[FEATURE]`, `[TASK]`, `[BUGFIX]` OR `[CLEANUP]`. This makes it faster to see
-what a commit is about.
+`[FEATURE]`, `[TASK]`, `[BUGFIX]`, `[DOCS]` OR `[CLEANUP]`. This makes it faster
+to see what a commit is about.
+
+For a deep-dive into writing helpful commit messages, we recommend this
+[blog article on commit messages](https://cbea.ms/git-commit/).
 
 ## Creating pull requests (PRs)
 
 When you create a pull request, please
 [make your PR editable](https://github.com/blog/2247-improving-collaboration-with-forks).
 
-## Rebasing
+Please do not have more than two or three open PRs at once, until those have
+been reviewed and merged.
 
-If other PRs have been merged during the time between your initial PR creation
-and final approval, it may be required that you rebase your changes against the
-latest `main` branch.
+Please do not submit a PR that 'builds on top' of another unmerged PR; please
+wait for the original PR to be reviewed and merged, then submit the follow-up.
 
-There are potential pitfalls here if you follow the suggestions from `git`,
-which could leave your branch in an unrecoverable mess,
-and you having to start over with a new branch and new PR.
+Once a PR has been categorized and assigned to you, please do not make further
+changes and additions until it has been reviewed, and then only make changes
+requested in review; further changes and additions can be made in a follow-up
+PR.
 
-The procedure below is tried and tested, and will help you avoid frustration.
+## Updating PRs and PR branches
 
-To rebase a feature branch to the latest `main`:
-
-1. Make sure that your local copy of the repository has the most up-to-date
-   revisions of `main` (this is important, otherwise you may end up rebasing to
-   an older base point):
-   ```bash
-   git switch main
-   git pull
-   ```
-1. Switch to the (feature) branch to be rebased and make sure your copy is up to
-   date:
-   ```bash
-   git switch feature/something-cool
-   git pull
-   ```
-1. Consider taking a copy of the folder tree at this stage; this may help when
-   resolving conflicts in the next step.
-1. Begin the rebasing process
-   ```bash
-   git rebase main
-   ```
-1. Resolve the conflicts in the reported files.  (This will typically require
-   reversing the order of the new entries in `CHANGELOG.md`.)  You may use a
-   folder `diff` against the copy taken at step 3 to assist, but bear in mind
-   that at this stage `git` is partway through rebasing, so some files will have
-   been merged and include the latest changes from `main`, whilst others might
-   not. In any case, you should ignore changes to files not reported as having
-   conflicts.
-
-   If there were no conflicts, skip this and the next step.
-1. Mark the conflicting files as resolved and continue the rebase
-   ```bash
-   git add .
-   git rebase --continue
-   ```
-   (You can alternatively use more specific wildcards or specify individual
-   files with a full relative path.)
-
-   If there were no conflicts reported in the previous step, skip this step.
-
-   If there are more conflicts to resolve, repeat the previous step then this
-   step again.
-1. Force-push the rebased (feature) branch to the remote repository
-   ```bash
-   git push --force
-   ```
-   The `--force` option is important. Without it, you'll get an error with a
-   hint suggesting a `git pull` is required:
-   ```
-   hint: Updates were rejected because the tip of your current branch is behind
-   hint: its remote counterpart. Integrate the remote changes (e.g.
-   hint: 'git pull ...') before pushing again.
-   hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-   ```
-   ***DO NOT*** follow the hint and execute `git pull`. This will result in the
-   set of all commits on the feature branch being duplicated, and the "patching
-   base" not being moved at all.
+When you update your PR to address review comments, please do so in additional
+commits instead of amending. This will make it easier for reviewers to see what
+changes you've made. The maintainers will squash your commits into a single
+commit when merging.
