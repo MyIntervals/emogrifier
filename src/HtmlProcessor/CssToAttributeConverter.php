@@ -98,8 +98,8 @@ final class CssToAttributeConverter extends AbstractHtmlProcessor
     {
         $preg = new Preg();
         foreach ($styles as $property => $value) {
-            // Strip !important indicator, which is case-insensitive and may contain whitespace after the `!`
-            $value = \trim($preg->replace('/\\s*+!\\s*+important$/i', '', $value));
+            // Strip !important indicator in any case, allowing whitespace after the `!` and at the end
+            $value = \trim($preg->replace('/\\s*+!\\s*+important\\s*+$/i', '', $value));
             $this->mapCssToHtmlAttribute($property, $value, $node);
         }
     }

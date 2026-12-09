@@ -111,6 +111,10 @@ final class CssToAttributeConverterTest extends TestCase
                 '<p style="background-color: red ! important;">hi</p>',
                 'bgcolor="red"',
             ],
+            'background-color with whitespace after !important => bgcolor' => [
+                '<p style="background-color: red !important ;">hi</p>',
+                'bgcolor="red"',
+            ],
             'width with uppercase !IMPORTANT => width' => ['<p style="width: 100px !IMPORTANT;">Hi</p>', 'width="100"'],
             'p.text-align => align' => ['<p style="text-align: left;">hi</p>', 'align="left"'],
             'div.text-align => align' => ['<div style="text-align: left;">hi</div>', 'align="left"'],
