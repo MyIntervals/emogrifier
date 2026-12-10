@@ -112,6 +112,13 @@ final class CssInliner extends AbstractHtmlProcessor
     private $isStyleBlocksParsingEnabled = true;
 
     /**
+     * Determines whether the `!important` annotations should be kept in the inline styles after inlining.
+     *
+     * @var bool
+     */
+    private $shouldKeepImportantAnnotations = false;
+
+    /**
      * For calculating selector precedence order.
      * Keys are a regular expression part to match before a CSS name.
      * Values are a multiplier factor per match to weight specificity.
@@ -201,7 +208,9 @@ final class CssInliner extends AbstractHtmlProcessor
             $this->fillStyleAttributesWithMergedStyles();
         }
 
-        $this->removeImportantAnnotationFromAllInlineStyles();
+        if (!$this->shouldKeepImportantAnnotations) {
+            $this->removeImportantAnnotationFromAllInlineStyles();
+        }
 
         $this->determineMatchingUninlinableCssRules($cssRules['uninlinable']);
         $this->copyUninlinableCssToStyleNode($parsedCss);
@@ -227,6 +236,20 @@ final class CssInliner extends AbstractHtmlProcessor
     public function disableStyleBlocksParsing(): self
     {
         $this->isStyleBlocksParsingEnabled = false;
+
+        return $this;
+    }
+
+    /**
+     * Sets whether `!important` annotations in the inline styles are kept instead of being removed after inlining.
+     *
+     * @return $this
+     *
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag) This is a setter method for a Boolean option.
+     */
+    public function keepImportantAnnotations(bool $keep = true): self
+    {
+        $this->shouldKeepImportantAnnotations = $keep;
 
         return $this;
     }

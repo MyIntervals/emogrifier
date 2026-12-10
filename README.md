@@ -277,6 +277,11 @@ calling the `inlineCss` method:
   preserves all of the "style" attributes on tags in the HTML you pass to it.
   However if you want to discard all existing inline styles in the HTML before
   the CSS is applied, you should use this option.
+* `->keepImportantAnnotations(bool $keep = true)` - By default, `CssInliner`
+  removes the `!important` annotations from the inline styles after inlining,
+  as the inlined styles take precedence anyway. If you need to keep them (e.g.,
+  to override styles that an email client adds), you should use this option.
+  Pass `false` to remove them again.
 * `->addAllowedMediaType(string $mediaName)` - By default, `CssInliner`
   will keep only media types `all`, `screen` and `print`. If you want to keep
   some others, you can use this method to define them.

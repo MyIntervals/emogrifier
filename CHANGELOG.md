@@ -10,6 +10,9 @@ Please also have a look at our
 
 ### Added
 
+- Add `CssInliner::keepImportantAnnotations()` to keep `!important` in the
+  inline styles (#1260)
+
 ### Changed
 
 ### Deprecated
