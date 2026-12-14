@@ -4,7 +4,7 @@ includes:
 parameters:
   phpVersion:
     min: 70300
-    max: 80500
+    max: 80600
 
   level: 10
 
