@@ -13,9 +13,5 @@ max_line_length = 120
 
 [*.md]
 max_line_length = 80
-
-[*.{yml,yaml}]
-indent_size = 2
-
-[*.xml]
-indent_size = 2
+# GitHub-flavored markdown uses two spaces and the end of a line to indicate a linebreak.
+trim_trailing_whitespace = false
