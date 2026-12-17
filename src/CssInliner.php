@@ -244,8 +244,6 @@ final class CssInliner extends AbstractHtmlProcessor
      * Sets whether `!important` annotations in the inline styles are kept instead of being removed after inlining.
      *
      * @return $this
-     *
-     * @SuppressWarnings(PHPMD.BooleanArgumentFlag) This is a setter method for a Boolean option.
      */
     public function keepImportantAnnotations(bool $keep = true): self
     {
