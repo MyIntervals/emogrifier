@@ -18,6 +18,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Clarify which CSS sources the inliner reads in the README (#1694)
 - Strip `!important` in any letter case and with whitespace after the `!` or
   after `important` in `CssToAttributeConverter` (#1697)
 - Do not split declarations at semicolons in strings or parentheses, such as in

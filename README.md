@@ -22,10 +22,10 @@ clients are notorious for their lack of CSS support. While attempts are being
 made to develop common [email standards](http://www.email-standards.org/),
 implementation is still a ways off.
 
-The primary problem with uncooperative email clients is that most tend to only
-regard inline CSS, discarding all `<style>` elements and links to stylesheets
-in `<link>` elements. Emogrifier solves this problem by converting CSS styles
-into inline style attributes in your HTML code.
+Some email clients keep inline styles but ignore `<style>` elements and
+linked stylesheets. Emogrifier converts rules from `<style>` elements and
+CSS you pass to it into inline style attributes. It does not load stylesheets
+referenced by `<link>` elements or `@import` rules.
 
 - [How it works](#how-it-works)
 - [Installation](#installation)
@@ -57,9 +57,8 @@ See https://getcomposer.org/ for more information and documentation.
 
 ### Inlining Css
 
-The most basic way to use the `CssInliner` class is to create an instance with
-the original HTML, inline the external CSS, and then get back the resulting
-HTML:
+Create a `CssInliner` from the original HTML, pass any additional CSS to
+`inlineCss()`, and render the result:
 
 ```php
 use Pelago\Emogrifier\CssInliner;
@@ -69,8 +68,11 @@ use Pelago\Emogrifier\CssInliner;
 $visualHtml = CssInliner::fromHtml($html)->inlineCss($css)->render();
 ```
 
-If there is no external CSS file and all CSS is located within `<style>`
-elements in the HTML, you can omit the `$css` parameter:
+`$css` is the stylesheet text, not its path or URL. To inline CSS from a
+separate file, load the contents in your application and pass that text.
+
+If the CSS you want to inline is already in `<style>` elements in the HTML,
+you can omit the `$css` argument:
 
 ```php
 $visualHtml = CssInliner::fromHtml($html)->inlineCss()->render();
