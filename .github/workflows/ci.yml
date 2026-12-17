@@ -21,7 +21,7 @@ jobs:
   php-lint:
     name: PHP Lint
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
@@ -65,7 +65,7 @@ jobs:
   composer-validate:
     name: Composer Validate
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     strategy:
       matrix:
@@ -98,7 +98,7 @@ jobs:
   static-analysis:
     name: Static Analysis
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     needs: [ php-lint, composer-validate ]
 
@@ -157,7 +157,7 @@ jobs:
   unit-tests:
     name: Unit tests
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     needs: [ php-lint, composer-validate ]
 
@@ -223,7 +223,7 @@ jobs:
   unit-tests-xdebug:
     name: Unit tests with Xdebug
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     needs: [ php-lint, composer-validate ]
 
