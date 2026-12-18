@@ -10,7 +10,8 @@ use function Safe\preg_match;
  * This constraint asserts that the string it is evaluated for is equivalent to some specific CSS, allowing for cosmetic
  * whitespace differences.
  *
- * The CSS string passed in the constructor.
+ * Pass the expected CSS to the constructor. The comparison covers the entire string, so either use plain CSS
+ * on both sides or include the `<style>` tags on both sides.
  */
 final class IsEquivalentCss extends CssConstraint
 {

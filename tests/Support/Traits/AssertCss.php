@@ -12,6 +12,10 @@ use PHPUnit\Framework\TestCase;
 /**
  * Provides assertion methods for use with CSS content where whitespace may vary.
  *
+ * For example, `assertContainsCss` and `assertContainsCssCount` can find the same rule in plain CSS and inside
+ * a `<style>` element. For `assertEquivalentCss`, include the `<style>` tags in the expected string if they are
+ * present in the actual string.
+ *
  * @mixin TestCase
  */
 trait AssertCss

@@ -10,7 +10,8 @@ use function Safe\preg_match;
  * This constraint asserts that the string it is evaluated for contains some specific CSS, allowing for cosmetic
  * whitespace differences.
  *
- * The CSS string passed in the constructor.
+ * The constructor takes the CSS to search for. The search covers the entire string, which can be plain CSS
+ * or HTML containing a `<style>` element.
  */
 final class StringContainsCss extends CssConstraint
 {
