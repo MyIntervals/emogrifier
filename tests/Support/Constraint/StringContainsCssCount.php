@@ -10,7 +10,8 @@ use function Safe\preg_match_all;
  * This constraint asserts that the string it is evaluated for contains some specific CSS a specific number of times,
  * allowing for cosmetic whitespace differences.
  *
- * The CSS string and expected number of occurrences are passed in the constructor.
+ * Pass the expected count and the CSS to the constructor. Matches are counted in the entire string, which can
+ * be plain CSS or HTML containing one or more `<style>` elements.
  */
 final class StringContainsCssCount extends CssConstraint
 {

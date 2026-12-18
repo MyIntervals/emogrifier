@@ -29,6 +29,7 @@ final class IsEquivalentCssTest extends TestCase
      * @param non-empty-string $otherCss
      *
      * @dataProvider provideEquivalentCss
+     * @dataProvider provideEquivalentCssInStyleTags
      */
     public function matchesEquivalentCss(string $css, string $otherCss): void
     {
