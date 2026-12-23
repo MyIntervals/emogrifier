@@ -57,7 +57,7 @@ final class PregTest extends TestCase
                         static function (string $matches): string {
                             return '';
                         },
-                        ''
+                        '',
                     );
                 },
             ],
@@ -251,7 +251,7 @@ final class PregTest extends TestCase
             $pattern,
             \Closure::fromCallable([$this, 'callbackForReplaceCallback']),
             $subject,
-            $limit
+            $limit,
         );
 
         self::assertSame($expectedResult, $result);
@@ -271,7 +271,7 @@ final class PregTest extends TestCase
             },
             'abba',
             -1,
-            $count
+            $count,
         );
 
         self::assertSame(2, $count);
@@ -289,7 +289,7 @@ final class PregTest extends TestCase
             static function (array $matches): string {
                 return 'fab';
             },
-            'abba'
+            'abba',
         );
 
         self::assertSame('abba', $result);
@@ -646,7 +646,7 @@ final class PregTest extends TestCase
             $matches,
             static function (array $patternOrSubpatternMatches): bool {
                 return $patternOrSubpatternMatches !== [];
-            }
+            },
         );
         self::assertCount(0, $matchesWithoutEmptyArrays);
     }

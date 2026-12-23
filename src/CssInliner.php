@@ -457,14 +457,15 @@ final class CssInliner extends AbstractHtmlProcessor
     {
         $pattern = '/-{0,2}+[_a-zA-Z][\\w\\-]*+(?=:)/S';
         $callback = \Closure::fromCallable([self::class, 'normalizePropertyNameCallback']);
-        $normalizedOriginalStyle = (new Preg())->throwExceptions($this->debug)
+        $normalizedOriginalStyle = (new Preg())
+            ->throwExceptions($this->debug)
             ->replaceCallback($pattern, $callback, $node->getAttribute('style'));
 
         // In order to not overwrite existing style attributes in the HTML, we have to save the original HTML styles.
         $nodePath = $node->getNodePath();
         if (\is_string($nodePath) && ($nodePath !== '') && !isset($this->styleAttributesForNodes[$nodePath])) {
             $this->styleAttributesForNodes[$nodePath] = $this->getDeclarationBlockParser()->parse(
-                $normalizedOriginalStyle
+                $normalizedOriginalStyle,
             );
             $this->visitedNodes[$nodePath] = $node;
         }

@@ -94,10 +94,10 @@ $visualHtml = CssInliner::fromHtml($html)->disableStyleBlocksParsing()
   ->inlineCss($css)->render();
 ```
 
-There are also some other HTML-processing classes available
-(all of which are subclasses of `AbstractHtmlProcessor`) which you can use
-to further change the HTML after inlining the CSS.
-(For more details on the classes, please have a look at the sections below.)
+There are also some other HTML-processing classes available (all of which are
+subclasses of `AbstractHtmlProcessor`) which you can use
+to further change the HTML after inlining the CSS. (For more details on the
+classes, please have a look at the sections below.)
 `CssInliner` and all HTML-processing classes can share the same `DOMDocument`
 instance to work on:
 

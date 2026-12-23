@@ -44,8 +44,8 @@ Please also have a look at our
   called in a production environment, rather than an exception being thrown;
   recovery behaviour is to return the original string unmodified;
   if the 'debug' option is set, an exception will still be thrown;
-  this restores the behaviour to that of the 8.1.0 release
-  (#1663, #1665, #1666, #1667, #1668, #1669, #1670)
+  this restores the behaviour to that of the 8.1.0 release (#1663, #1665, #1666,
+  #1667, #1668, #1669, #1670)
 - The `render()` methods will now throw an exception upon an internal error
   from `DOMDocument`, instead of returning an empty string (#1588)
 - Require `sabberworm/php-css-parser` >= 9.5.0 (#1575, #1582, #1583, #1657)
@@ -80,8 +80,8 @@ Please also have a look at our
 - Support very large content in `meta` element in `head` (#1519)
 - Support very large HTML files without a `Content-Type` (#1518)
 - Allow numbers and underscores in CSS property names (#1500)
-- Use safe version of some PHP functions
-  (#1457, #1492, #1495, #1496, #1499, #1503, #1513, #1515, #1517)
+- Use safe version of some PHP functions (#1457, #1492, #1495, #1496, #1499,
+  #1503, #1513, #1515, #1517)
 
 ## 8.1.0: Add support for PHP 8.5
 
@@ -102,8 +102,8 @@ Please also have a look at our
 
 ### Changed
 
-- Require `sabberworm/php-css-parser` version 9.0.0 or higher
-  (#1399, #1418, #1421)
+- Require `sabberworm/php-css-parser` version 9.0.0 or higher (#1399, #1418,
+  #1421)
 - Raise the minimum required Symfony bugfix versions (#1361)
 
 ### Removed
@@ -264,8 +264,8 @@ Please also have a look at our
 - Test tag omission in conformant supplied HTML (#868)
 - Check for missing return type hint annotations in the code sniffs (#860)
 - Support `:only-of-type` (with a type) (#849, #856)
-- Configuration setting methods now all return `$this` to allow chaining
-  (#824, #854)
+- Configuration setting methods now all return `$this` to allow chaining (#824,
+  #854)
 - Disable php-cs-fixer Yoda conditions (#791, #794)
 - Check the code with psalm (#537, #779)
 - Composer script to run tests with `--stop-on-failure` (#782)
@@ -278,8 +278,8 @@ Please also have a look at our
 - Upgrade to V2 of the PHP setup GitHub action (#861)
 - Move the development tools to PHIVE (#850, #851)
 - Switch the parallel linting to a maintained fork (#842)
-- Move continuous integration from Travis CI to GitHub actions
-  (#832, #834, #838, #839, #840, #841, #843, #846, #849)
+- Move continuous integration from Travis CI to GitHub actions (#832, #834,
+  #838, #839, #840, #841, #843, #846, #849)
 - Clean up the folder structure and autoloading configuration (#529, #785)
 - Use `self` as the return type for `fromHtml` (#784)
 - Make use of PHP 7.0 language features (#777)
@@ -326,8 +326,8 @@ Please also have a look at our
 - Support `:last-of-type` (#748, #758)
 - Support `:first-of-type` (#748, #757)
 - Support `:empty` (#748, #756)
-- Test that rules with `:any-link` are copied to the `<style>` element
-  (#748, #755)
+- Test that rules with `:any-link` are copied to the `<style>` element (#748,
+  #755)
 - Support and test `:only-child` (#747, #754)
 - Support and test `:nth-last-of-type` (#747, #751)
 - Support and test `:nth-last-child` (#747, #750)
@@ -444,8 +444,8 @@ Please also have a look at our
 - Remove the unprocessable tags from the DOM, not from the raw HTML (#627)
 - Reject empty HTML in `setHtml()` (#622)
 - Stop passing the DOM document around (#618)
-- Improve performance by using explicit namespaces for PHP functions
-  (#573, #576)
+- Improve performance by using explicit namespaces for PHP functions (#573,
+  #576)
 - Add type hint checking to the code sniffs (#566)
 - Check the code with PHPMD (#561)
 - Add the cyclomatic complexity to the checked code sniffs (#558)
@@ -477,8 +477,8 @@ Please also have a look at our
 - Escape hyphens in regular expressions (#588)
 - Fix Travis for PHP 5.x (#589)
 - Allow CSS between empty `@media` rule and another `@media` rule (#534)
-- Allow additional whitespace in media-query-list of disallowed `@media` rules (
-  #532)
+- Allow additional whitespace in media-query-list of disallowed `@media` rules
+  (#532)
 - Allow multiple minified `@import` rules in the CSS without error (note:
   `@import`s are currently ignored, #527)
 - Style property ordering when multiple mixed individual and shorthand
