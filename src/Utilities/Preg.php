@@ -198,7 +198,7 @@ final class Preg
             static function (string $key): bool {
                 return \substr($key, -6) === '_ERROR';
             },
-            ARRAY_FILTER_USE_KEY
+            ARRAY_FILTER_USE_KEY,
         );
         $pcreErrorConstantNames = \array_flip($pcreErrorConstants);
 

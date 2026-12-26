@@ -422,7 +422,7 @@ abstract class AbstractHtmlProcessor
         if (
             (new Preg())->match(
                 '%<(?!' . self::TAGNAME_ALLOWED_BEFORE_BODY_MATCHER . '[\\s/>])\\w|</head>%i',
-                $html
+                $html,
             ) !== 0
         ) {
             // An exception to the implicit end of the `<head>` is any content within a `<template>` element, as well in
