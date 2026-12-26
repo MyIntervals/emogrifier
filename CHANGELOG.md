@@ -10,6 +10,7 @@ Please also have a look at our
 
 ### Added
 
+- Explain URL placeholder escaping in the README (#1714)
 - Add `CssInliner::keepImportantAnnotations()` to keep `!important` in the
   inline styles (#1260)
 

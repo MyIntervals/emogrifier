@@ -481,6 +481,12 @@ They will, however, be preserved and copied to a `<style>` element in the HTML:
   this, consider running your HTML through
   [Tidy](http://php.net/manual/en/book.tidy.php) before you pass it to
   Emogrifier.
+* When `DOMDocument` saves HTML, it may percent-encode characters in URL
+  attributes such as `href` and `src`. Depending on the libxml version,
+  `href="{url}"` can become `href="%7Burl%7D"`, preventing a template engine
+  from finding the placeholder. To preserve it, use `str_replace` to swap
+  `{url}` for a unique alphanumeric token before inlining and swap it back
+  in the rendered HTML.
 * Emogrifier automatically converts the provided (X)HTML into HTML5, i.e.,
   self-closing tags will lose their slash. To keep your HTML valid, it is
   recommended to use HTML5 instead of one of the XHTML variants.
