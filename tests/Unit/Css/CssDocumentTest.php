@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Pelago\Emogrifier\Tests\Unit\Css;
 
+use Pelago\CssTestHelpers\Traits\AssertCss;
 use Pelago\Emogrifier\Css\CssDocument;
-use Pelago\Emogrifier\Tests\Support\Traits\AssertCss;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\Parsing\UnexpectedEOFException;
 use Sabberworm\CSS\Parsing\UnexpectedTokenException;
