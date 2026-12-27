@@ -24,10 +24,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version:
-          - '8.3'
-        dependencies:
-          - highest
+        php-version: [ '8.6' ]
+        dependencies: [ 'highest' ]
 
     steps:
       - name: Checkout
