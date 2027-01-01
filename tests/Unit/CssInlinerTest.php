@@ -1578,9 +1578,9 @@ final class CssInlinerTest extends TestCase
 
         $subject->inlineCss('p {' . $cssDeclaration . '}');
 
-        $result = $subject->renderBodyContent();
-        self::assertStringContainsString('<p style=', $result);
-        self::assertContainsCss($cssDeclaration, $result);
+        $element = $subject->getDomDocument()->getElementsByTagName('p')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $element);
+        self::assertContainsCss($cssDeclaration, $element->getAttribute('style'));
     }
 
     /**
@@ -1595,9 +1595,9 @@ final class CssInlinerTest extends TestCase
 
         $subject->inlineCss();
 
-        $result = $subject->renderBodyContent();
-        self::assertStringContainsString('<p style=', $result);
-        self::assertContainsCss($cssDeclaration, $result);
+        $element = $subject->getDomDocument()->getElementsByTagName('p')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $element);
+        self::assertContainsCss($cssDeclaration, $element->getAttribute('style'));
     }
 
     /**
@@ -3464,9 +3464,9 @@ final class CssInlinerTest extends TestCase
 
         $subject->inlineCss('html {' . $styleRule . '}');
 
-        $result = $subject->render();
-        self::assertStringContainsString('<html style=', $result);
-        self::assertContainsCss($styleRule, $result);
+        $element = $subject->getDomDocument()->getElementsByTagName('html')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $element);
+        self::assertContainsCss($styleRule, $element->getAttribute('style'));
     }
 
     /**
